@@ -63,24 +63,26 @@ const MockPaymentPage = () => {
 
   return (
     <div className="mx-auto max-w-lg py-6">
-      <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-xs">
-        <div className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-amber-900">
-          <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
+      <div className="rounded-3xl border-2 border-[#C8DDD7] bg-white p-8 shadow-sm">
+        <div className="flex items-start gap-3 rounded-2xl border border-[#C8DDD7] bg-[#E3EFEA] p-4 text-[#14433C]">
+          <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0" />
           <div className="text-xs">
             <p className="font-bold uppercase tracking-wide">Sandbox / Mock Payment Flow</p>
-            <p className="mt-1">
+            <p className="mt-1 text-[#1A3631]">
               This is a simulated demo payment gateway. No real card numbers or financial credentials are collected or stored.
             </p>
           </div>
         </div>
 
-        <div className="mt-6 space-y-2 border-b border-slate-200 pb-5">
+        <div className="mt-6 space-y-2 border-b border-[#DCE5E2] pb-5">
           <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
             Order Reference
           </p>
           <div className="flex items-center justify-between">
-            <span className="text-base font-bold text-slate-900">{order.orderNumber}</span>
-            <span className="text-2xl font-extrabold text-indigo-600">
+            <span className="font-serif-display text-lg font-semibold text-[#1A2B28]">
+              {order.orderNumber}
+            </span>
+            <span className="text-2xl font-bold text-[#14433C]">
               {formatCurrency(order.totals?.grandTotal)}
             </span>
           </div>
@@ -88,11 +90,11 @@ const MockPaymentPage = () => {
 
         {order.paymentStatus === 'Paid' ? (
           <div className="mt-6 text-center">
-            <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" />
-            <p className="mt-2 font-semibold text-slate-900">Payment Already Completed</p>
+            <CheckCircle2 className="mx-auto h-12 w-12 text-[#14433C]" />
+            <p className="mt-2 font-semibold text-[#1A2B28]">Payment Already Completed</p>
             <Link
               to={`/order-confirmation/${order._id}`}
-              className="mt-4 inline-block rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white"
+              className="mt-4 inline-block rounded-full bg-[#14433C] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white"
             >
               View Confirmation
             </Link>
@@ -119,10 +121,10 @@ const MockPaymentPage = () => {
                     key={opt.id}
                     type="button"
                     onClick={() => setPaymentMethod(opt.id)}
-                    className={`rounded-xl border py-2.5 text-sm font-semibold transition ${
+                    className={`rounded-full border py-2.5 text-xs font-bold uppercase tracking-wider transition ${
                       paymentMethod === opt.id
-                        ? 'border-indigo-600 bg-indigo-50 text-indigo-700'
-                        : 'border-slate-200 text-slate-600 hover:bg-slate-50'
+                        ? 'border-[#14433C] bg-[#14433C] text-white'
+                        : 'border-[#DCE5E2] text-slate-600 hover:border-[#14433C]'
                     }`}
                   >
                     {opt.label}
@@ -136,7 +138,7 @@ const MockPaymentPage = () => {
                 type="button"
                 disabled={processing}
                 onClick={() => handleSimulate('success')}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 py-3 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-[#14433C] py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#0E332D] disabled:opacity-50"
               >
                 <CheckCircle2 className="h-4 w-4" />
                 {processing ? 'Processing...' : 'Simulate Payment Success'}
@@ -146,7 +148,7 @@ const MockPaymentPage = () => {
                 type="button"
                 disabled={processing}
                 onClick={() => handleSimulate('fail')}
-                className="flex w-full items-center justify-center gap-2 rounded-xl border border-rose-200 bg-rose-50 py-3 text-sm font-semibold text-rose-700 hover:bg-rose-100 disabled:opacity-50"
+                className="flex w-full items-center justify-center gap-2 rounded-full border border-rose-200 bg-rose-50 py-3 text-xs font-bold uppercase tracking-wider text-rose-700 hover:bg-rose-100 disabled:opacity-50"
               >
                 <XCircle className="h-4 w-4" />
                 Simulate Payment Failure
@@ -154,7 +156,7 @@ const MockPaymentPage = () => {
             </div>
 
             <div className="text-center">
-              <Link to={`/orders/${order._id}`} className="text-xs font-medium text-slate-500 hover:underline">
+              <Link to={`/orders/${order._id}`} className="text-xs font-medium text-[#14433C] hover:underline">
                 View Order Details
               </Link>
             </div>

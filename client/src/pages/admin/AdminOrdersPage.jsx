@@ -63,14 +63,16 @@ const AdminOrdersPage = () => {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Order Management</h1>
-        <p className="text-sm text-slate-500">
+        <h1 className="font-serif-display text-3xl font-semibold text-[#1A2B28]">
+          Order Management
+        </h1>
+        <p className="mt-1 text-sm text-slate-500">
           Review customer orders and update fulfilment statuses
         </p>
       </div>
 
       {/* Filters */}
-      <div className="flex flex-wrap gap-3 rounded-2xl border border-slate-200 bg-white p-4">
+      <div className="flex flex-wrap gap-3 rounded-2xl border border-[#C8DDD7] bg-[#E3EFEA] p-4">
         <div className="relative flex-1 min-w-52">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
@@ -81,7 +83,7 @@ const AdminOrdersPage = () => {
               setPage(1);
             }}
             placeholder="Search by Order # (e.g. ORD-...)"
-            className="w-full rounded-xl border border-slate-200 py-2 pl-9 pr-3 text-sm outline-none focus:border-indigo-500"
+            className="w-full rounded-xl border border-[#B8D1CA] bg-white py-2 pl-9 pr-3 text-sm outline-none focus:border-[#14433C]"
           />
         </div>
         <select
@@ -91,7 +93,7 @@ const AdminOrdersPage = () => {
             setSearchParams(val ? { status: val } : {});
             setPage(1);
           }}
-          className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-500"
+          className="rounded-xl border border-[#B8D1CA] bg-white px-3 py-2 text-sm outline-none focus:border-[#14433C]"
         >
           <option value="">All Statuses</option>
           {ORDER_STATUSES.map((st) => (
@@ -110,10 +112,10 @@ const AdminOrdersPage = () => {
           description="Try selecting All Statuses or clearing the order number search."
         />
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+        <div className="overflow-hidden rounded-2xl border border-[#DCE5E2] bg-white">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <thead className="border-b border-[#DCE5E2] bg-[#E3EFEA]/70 text-xs font-bold uppercase tracking-wider text-[#14433C]">
                 <tr>
                   <th className="px-4 py-3">Order</th>
                   <th className="px-4 py-3">Customer</th>
@@ -123,50 +125,46 @@ const AdminOrdersPage = () => {
                   <th className="px-4 py-3 text-right">Details</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#E8EEEC]">
                 {orders.map((order) => (
-                  <tr key={order._id} className="hover:bg-slate-50/60">
+                  <tr key={order._id} className="hover:bg-[#F7F4EE]/60">
                     <td className="px-4 py-3">
-                      <p className="font-semibold text-slate-900">{order.orderNumber}</p>
+                      <p className="font-semibold text-[#1A2B28]">{order.orderNumber}</p>
                       <p className="text-xs text-slate-400">
                         {formatDate(order.createdAt)} · {order.itemsSnapshot?.length || 0} item(s)
                       </p>
                     </td>
                     <td className="px-4 py-3">
-                      <p className="font-medium text-slate-800">{order.userId?.name || 'Customer'}</p>
+                      <p className="font-medium text-[#1A2B28]">{order.userId?.name || 'Customer'}</p>
                       <p className="text-xs text-slate-400">{order.userId?.email}</p>
                     </td>
                     <td className="px-4 py-3">
-                      <p className="text-xs font-semibold text-slate-700">{order.paymentMethod}</p>
+                      <p className="text-xs font-semibold text-[#14433C]">{order.paymentMethod}</p>
                       <p className="text-xs text-slate-500">{order.paymentStatus}</p>
                     </td>
-                    <td className="px-4 py-3 font-bold text-slate-900">
+                    <td className="px-4 py-3 font-bold text-[#1A2B28]">
                       {formatCurrency(order.totals?.grandTotal)}
                     </td>
                     <td className="px-4 py-3">
-                      <div className="flex items-center gap-2">
-                        <select
-                          disabled={
-                            updatingId === order._id || order.orderStatus === 'Cancelled'
-                          }
-                          value={order.orderStatus}
-                          onChange={(e) => handleStatusChange(order._id, e.target.value)}
-                          className={`rounded-xl border px-2.5 py-1.5 text-xs font-semibold outline-none disabled:opacity-60 ${
-                            ORDER_STATUS_STYLES[order.orderStatus] || 'bg-white'
-                          }`}
-                        >
-                          {ORDER_STATUSES.map((st) => (
-                            <option key={st} value={st} className="bg-white text-slate-900">
-                              {st}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
+                      <select
+                        disabled={updatingId === order._id || order.orderStatus === 'Cancelled'}
+                        value={order.orderStatus}
+                        onChange={(e) => handleStatusChange(order._id, e.target.value)}
+                        className={`rounded-full border px-3 py-1 text-xs font-semibold outline-none disabled:opacity-60 ${
+                          ORDER_STATUS_STYLES[order.orderStatus] || 'bg-white'
+                        }`}
+                      >
+                        {ORDER_STATUSES.map((st) => (
+                          <option key={st} value={st} className="bg-white text-slate-900">
+                            {st}
+                          </option>
+                        ))}
+                      </select>
                     </td>
                     <td className="px-4 py-3 text-right">
                       <Link
                         to={`/orders/${order._id}`}
-                        className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                        className="inline-flex items-center gap-1 rounded-full border border-[#14433C]/40 px-3.5 py-1.5 text-xs font-semibold text-[#14433C] hover:bg-[#14433C] hover:text-white transition"
                       >
                         <Eye className="h-3.5 w-3.5" />
                         View

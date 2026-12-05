@@ -28,7 +28,7 @@ const OrderStatusStepper = ({ currentStatus }) => {
   );
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-6">
+    <div className="rounded-2xl border border-[#DCE5E2] bg-white p-6">
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         {STEPS.map((step, index) => {
           const Icon = step.icon;
@@ -40,15 +40,15 @@ const OrderStatusStepper = ({ currentStatus }) => {
               <div
                 className={`flex h-11 w-11 items-center justify-center rounded-full border-2 transition ${
                   completed
-                    ? 'border-indigo-600 bg-indigo-600 text-white'
-                    : 'border-slate-200 bg-slate-50 text-slate-400'
-                } ${isCurrent ? 'ring-4 ring-indigo-100' : ''}`}
+                    ? 'border-[#14433C] bg-[#14433C] text-white'
+                    : 'border-[#DCE5E2] bg-[#F7F4EE] text-slate-400'
+                } ${isCurrent ? 'ring-4 ring-[#D9E8E4]' : ''}`}
               >
                 <Icon className="h-5 w-5" />
               </div>
               <span
                 className={`mt-2 text-xs font-semibold ${
-                  completed ? 'text-indigo-700' : 'text-slate-400'
+                  completed ? 'text-[#14433C]' : 'text-slate-400'
                 }`}
               >
                 {step.label}

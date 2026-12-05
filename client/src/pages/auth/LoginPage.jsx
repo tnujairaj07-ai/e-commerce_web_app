@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Lock, Mail, ShieldCheck, User } from 'lucide-react';
+import { ArrowRight, Eye, EyeOff, Sprout } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
 const LoginPage = () => {
@@ -10,6 +10,7 @@ const LoginPage = () => {
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
@@ -46,12 +47,19 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="mx-auto max-w-md py-6">
-      <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-xs">
+    <div className="relative mx-auto max-w-md py-6">
+      {/* Subtle Botanical Accent */}
+      <div className="pointer-events-none absolute -left-16 -top-4 h-36 w-36 rounded-full bg-[#D9E8E4]/60 blur-2xl" />
+      <div className="pointer-events-none absolute -bottom-4 -right-16 h-40 w-40 rounded-full bg-[#C8DDD7]/50 blur-2xl" />
+
+      <div className="relative rounded-3xl border-2 border-[#C8DDD7] bg-white p-8 shadow-sm">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-slate-900">Sign in to ShopSphere</h1>
-          <p className="mt-1 text-sm text-slate-500">
-            Access your cart, saved addresses, and order tracking
+          <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#E3EFEA] text-[#14433C]">
+            <Sprout className="h-5 w-5" />
+          </div>
+          <h1 className="font-serif-display text-3xl font-semibold text-[#1A2B28]">Welcome Back</h1>
+          <p className="mt-1.5 text-sm text-slate-500">
+            Sign in to your ShopSphere account
           </p>
         </div>
 
@@ -63,67 +71,70 @@ const LoginPage = () => {
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-slate-700">Email Address</label>
-            <div className="relative">
-              <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com"
-                className="w-full rounded-xl border border-slate-200 py-2.5 pl-9 pr-3 text-sm outline-none focus:border-indigo-500"
-              />
-            </div>
+            <label className="mb-1.5 block text-xs font-semibold text-slate-700">Email Address</label>
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Email Address"
+              className="w-full rounded-xl border border-[#DCE5E2] bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-[#14433C]"
+            />
           </div>
 
           <div>
-            <div className="mb-1.5 flex items-center justify-between">
-              <label className="text-sm font-medium text-slate-700">Password</label>
-              <Link to="/forgot-password" className="text-xs font-medium text-indigo-600 hover:underline">
-                Forgot password?
-              </Link>
-            </div>
+            <label className="mb-1.5 block text-xs font-semibold text-slate-700">Password</label>
             <div className="relative">
-              <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
               <input
-                type="password"
+                type={showPassword ? 'text' : 'password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter your password"
-                className="w-full rounded-xl border border-slate-200 py-2.5 pl-9 pr-3 text-sm outline-none focus:border-indigo-500"
+                placeholder="Password"
+                className="w-full rounded-xl border border-[#DCE5E2] bg-white py-2.5 pl-3.5 pr-10 text-sm outline-none transition focus:border-[#14433C]"
               />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                aria-label="Toggle password visibility"
+              >
+                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
+            </div>
+            <div className="mt-1.5 text-right">
+              <Link to="/forgot-password" className="text-xs font-medium text-[#14433C] hover:underline">
+                Forgot Password?
+              </Link>
             </div>
           </div>
 
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-xl bg-indigo-600 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-50"
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-[#14433C] py-3 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-[#0E332D] disabled:opacity-50"
           >
             {submitting ? 'Signing in...' : 'Sign In'}
+            {!submitting && <ArrowRight className="h-4 w-4" />}
           </button>
         </form>
 
-        {/* Demo Account Helpers */}
-        <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+        {/* Demo Credentials Box */}
+        <div className="mt-6 rounded-2xl bg-[#C8DDD7]/75 p-4 text-center">
+          <p className="font-serif-display text-base font-semibold text-[#1A2B28]">
             Demo Credentials
           </p>
-          <div className="mt-2.5 grid grid-cols-2 gap-2">
+          <div className="mt-3 grid grid-cols-2 gap-2.5">
             <button
               type="button"
               onClick={() => fillDemoCredentials('customer@shop.com', 'Customer@123')}
-              className="flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:border-indigo-300 hover:text-indigo-600"
+              className="rounded-full border border-[#14433C]/40 bg-white/75 px-3 py-2 text-xs font-semibold text-[#14433C] hover:bg-white transition"
             >
-              <User className="h-3.5 w-3.5" />
               Fill Customer
             </button>
             <button
               type="button"
               onClick={() => fillDemoCredentials('admin@shop.com', 'Admin@123')}
-              className="flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:border-indigo-300 hover:text-indigo-600"
+              className="rounded-full border border-[#14433C]/40 bg-white/75 px-3 py-2 text-xs font-semibold text-[#14433C] hover:bg-white transition"
             >
-              <ShieldCheck className="h-3.5 w-3.5" />
               Fill Admin
             </button>
           </div>
@@ -131,8 +142,8 @@ const LoginPage = () => {
 
         <p className="mt-6 text-center text-sm text-slate-600">
           Don&apos;t have an account?{' '}
-          <Link to="/register" className="font-semibold text-indigo-600 hover:underline">
-            Create one
+          <Link to="/register" className="font-semibold text-[#14433C] hover:underline">
+            Register
           </Link>
         </p>
       </div>

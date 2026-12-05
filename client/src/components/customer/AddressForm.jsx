@@ -65,8 +65,11 @@ const AddressForm = ({ initialData = null, onSubmit, onCancel, submitLabel = 'Sa
     }
   };
 
+  const inputClass =
+    'w-full rounded-xl border border-[#DCE5E2] bg-[#E8F0ED]/50 px-3.5 py-2.5 text-sm text-[#1A2B28] placeholder:text-slate-400 outline-none focus:border-[#14433C] focus:bg-white transition';
+
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50 p-5">
+    <form onSubmit={handleSubmit} className="space-y-4 rounded-2xl border border-[#C8DDD7] bg-white p-5">
       {error && (
         <div className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">
           {error}
@@ -75,73 +78,43 @@ const AddressForm = ({ initialData = null, onSubmit, onCancel, submitLabel = 'Sa
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div>
-          <label className="mb-1 block text-xs font-medium text-slate-600">Full Name *</label>
-          <input
-            name="fullName"
-            value={form.fullName}
-            onChange={handleChange}
-            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-500"
-          />
+          <label className="mb-1 block text-xs font-semibold text-slate-700">Full Name *</label>
+          <input name="fullName" value={form.fullName} onChange={handleChange} placeholder="John Doe" className={inputClass} />
         </div>
         <div>
-          <label className="mb-1 block text-xs font-medium text-slate-600">Phone *</label>
-          <input
-            name="phone"
-            value={form.phone}
-            onChange={handleChange}
-            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-500"
-          />
+          <label className="mb-1 block text-xs font-semibold text-slate-700">Phone Number *</label>
+          <input name="phone" value={form.phone} onChange={handleChange} placeholder="+91 9876543210" className={inputClass} />
         </div>
       </div>
 
       <div>
-        <label className="mb-1 block text-xs font-medium text-slate-600">Street Address *</label>
-        <input
-          name="street"
-          value={form.street}
-          onChange={handleChange}
-          className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-500"
-        />
+        <label className="mb-1 block text-xs font-semibold text-slate-700">Street Address *</label>
+        <input name="street" value={form.street} onChange={handleChange} placeholder="123 Main Street" className={inputClass} />
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div>
-          <label className="mb-1 block text-xs font-medium text-slate-600">City *</label>
-          <input
-            name="city"
-            value={form.city}
-            onChange={handleChange}
-            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-500"
-          />
+          <label className="mb-1 block text-xs font-semibold text-slate-700">City *</label>
+          <input name="city" value={form.city} onChange={handleChange} className={inputClass} />
         </div>
         <div>
-          <label className="mb-1 block text-xs font-medium text-slate-600">State *</label>
-          <input
-            name="state"
-            value={form.state}
-            onChange={handleChange}
-            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-500"
-          />
+          <label className="mb-1 block text-xs font-semibold text-slate-700">State *</label>
+          <input name="state" value={form.state} onChange={handleChange} className={inputClass} />
         </div>
         <div>
-          <label className="mb-1 block text-xs font-medium text-slate-600">Postal Code *</label>
-          <input
-            name="postalCode"
-            value={form.postalCode}
-            onChange={handleChange}
-            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-500"
-          />
+          <label className="mb-1 block text-xs font-semibold text-slate-700">Postal Code *</label>
+          <input name="postalCode" value={form.postalCode} onChange={handleChange} className={inputClass} />
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
         <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-slate-700">
           <input
             type="checkbox"
             name="isDefault"
             checked={form.isDefault}
             onChange={handleChange}
-            className="h-4 w-4 rounded border-slate-300 text-indigo-600"
+            className="h-4 w-4 rounded border-[#C8DDD7] accent-[#14433C]"
           />
           Set as default delivery address
         </label>
@@ -151,7 +124,7 @@ const AddressForm = ({ initialData = null, onSubmit, onCancel, submitLabel = 'Sa
             <button
               type="button"
               onClick={onCancel}
-              className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              className="rounded-full border border-[#DCE5E2] bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
             >
               Cancel
             </button>
@@ -159,7 +132,7 @@ const AddressForm = ({ initialData = null, onSubmit, onCancel, submitLabel = 'Sa
           <button
             type="submit"
             disabled={saving}
-            className="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
+            className="rounded-full bg-[#14433C] px-5 py-2 text-xs font-semibold text-white hover:bg-[#0E332D] disabled:opacity-50"
           >
             {saving ? 'Saving...' : submitLabel}
           </button>

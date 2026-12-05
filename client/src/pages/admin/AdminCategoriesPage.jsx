@@ -89,63 +89,66 @@ const AdminCategoriesPage = () => {
     }
   };
 
+  const inputClass =
+    'w-full rounded-xl border border-[#DCE5E2] bg-white px-3.5 py-2 text-sm outline-none focus:border-[#14433C]';
+
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Categories</h1>
-        <p className="text-sm text-slate-500">Organize store departments and navigation slugs</p>
+        <h1 className="font-serif-display text-3xl font-semibold text-[#1A2B28]">Categories</h1>
+        <p className="mt-1 text-sm text-slate-500">Organize store departments and navigation slugs</p>
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* Form */}
         <form
           onSubmit={handleSubmit}
-          className="h-fit space-y-4 rounded-2xl border border-slate-200 bg-white p-5"
+          className="h-fit space-y-4 rounded-2xl border border-[#C8DDD7] bg-[#E3EFEA] p-5"
         >
-          <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
-            <FolderPlus className="h-4 w-4 text-indigo-600" />
+          <h2 className="flex items-center gap-2 font-serif-display text-lg font-semibold text-[#14433C]">
+            <FolderPlus className="h-4 w-4" />
             {editingId ? 'Edit Category' : 'Add Category'}
           </h2>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold text-slate-600">Name *</label>
+            <label className="mb-1 block text-xs font-semibold text-slate-700">Name *</label>
             <input
               value={form.name}
               onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
               placeholder="e.g. Smart Watches"
-              className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-indigo-500"
+              className={inputClass}
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold text-slate-600">
-              Slug <span className="text-slate-400">(optional)</span>
+            <label className="mb-1 block text-xs font-semibold text-slate-700">
+              Slug <span className="text-slate-500">(optional)</span>
             </label>
             <input
               value={form.slug}
               onChange={(e) => setForm((f) => ({ ...f, slug: e.target.value }))}
               placeholder="auto-generated if empty"
-              className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-indigo-500"
+              className={inputClass}
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold text-slate-600">Description</label>
+            <label className="mb-1 block text-xs font-semibold text-slate-700">Description</label>
             <textarea
               rows={2}
               value={form.description}
               onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
-              className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-indigo-500"
+              className={inputClass}
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold text-slate-600">Image URL</label>
+            <label className="mb-1 block text-xs font-semibold text-slate-700">Image URL</label>
             <input
               value={form.image}
               onChange={(e) => setForm((f) => ({ ...f, image: e.target.value }))}
               placeholder="https://..."
-              className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-indigo-500"
+              className={inputClass}
             />
           </div>
 
@@ -154,7 +157,7 @@ const AdminCategoriesPage = () => {
               <button
                 type="button"
                 onClick={resetForm}
-                className="flex-1 rounded-xl border border-slate-200 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                className="flex-1 rounded-full border border-[#14433C]/40 bg-white py-2 text-xs font-bold uppercase tracking-wider text-[#14433C]"
               >
                 Cancel
               </button>
@@ -162,7 +165,7 @@ const AdminCategoriesPage = () => {
             <button
               type="submit"
               disabled={saving}
-              className="flex-1 rounded-xl bg-indigo-600 py-2.5 text-xs font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
+              className="flex-1 rounded-full bg-[#14433C] py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#0E332D] disabled:opacity-50"
             >
               {saving ? 'Saving...' : editingId ? 'Update' : 'Create Category'}
             </button>
@@ -174,9 +177,9 @@ const AdminCategoriesPage = () => {
           {loading ? (
             <Loader text="Loading categories..." />
           ) : (
-            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+            <div className="overflow-hidden rounded-2xl border border-[#DCE5E2] bg-white">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500">
+                <thead className="border-b border-[#DCE5E2] bg-[#E3EFEA]/70 text-xs font-bold uppercase tracking-wider text-[#14433C]">
                   <tr>
                     <th className="px-4 py-3">Category</th>
                     <th className="px-4 py-3">Slug</th>
@@ -184,10 +187,10 @@ const AdminCategoriesPage = () => {
                     <th className="px-4 py-3 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-[#E8EEEC]">
                   {categories.map((cat) => (
-                    <tr key={cat._id} className="hover:bg-slate-50/60">
-                      <td className="px-4 py-3 font-semibold text-slate-900">{cat.name}</td>
+                    <tr key={cat._id} className="hover:bg-[#F7F4EE]/60">
+                      <td className="px-4 py-3 font-semibold text-[#1A2B28]">{cat.name}</td>
                       <td className="px-4 py-3 font-mono text-xs text-slate-500">{cat.slug}</td>
                       <td className="px-4 py-3 text-slate-600">{cat.productCount || 0}</td>
                       <td className="px-4 py-3 text-right">
@@ -195,7 +198,7 @@ const AdminCategoriesPage = () => {
                           <button
                             type="button"
                             onClick={() => handleEdit(cat)}
-                            className="rounded-lg p-2 text-slate-500 hover:bg-indigo-50 hover:text-indigo-600"
+                            className="rounded-lg p-2 text-slate-500 hover:bg-[#E3EFEA] hover:text-[#14433C]"
                             title="Edit"
                           >
                             <Edit2 className="h-4 w-4" />

@@ -42,21 +42,21 @@ const MyOrdersPage = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">My Orders</h1>
-        <p className="text-sm text-slate-500">Track current shipments and view past purchases</p>
+        <h1 className="font-serif-display text-3xl font-semibold text-[#1A2B28]">My Orders</h1>
+        <p className="mt-1 text-sm text-slate-500">Track current shipments and view past purchases</p>
       </div>
 
       <div className="space-y-4">
         {orders.map((order) => (
           <div
             key={order._id}
-            className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-indigo-200"
+            className="rounded-2xl border border-[#DCE5E2] bg-white p-5 shadow-xs transition hover:border-[#14433C]/40"
           >
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-              <div className="flex flex-wrap items-center gap-4 text-sm">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E8EEEC] pb-4">
+              <div className="flex flex-wrap items-center gap-6 text-sm">
                 <div>
                   <span className="text-xs text-slate-400">Order #</span>
-                  <p className="font-bold text-slate-900">{order.orderNumber}</p>
+                  <p className="font-bold text-[#1A2B28]">{order.orderNumber}</p>
                 </div>
                 <div>
                   <span className="text-xs text-slate-400">Placed on</span>
@@ -64,7 +64,7 @@ const MyOrdersPage = () => {
                 </div>
                 <div>
                   <span className="text-xs text-slate-400">Total</span>
-                  <p className="font-bold text-slate-900">{formatCurrency(order.totals?.grandTotal)}</p>
+                  <p className="font-bold text-[#14433C]">{formatCurrency(order.totals?.grandTotal)}</p>
                 </div>
               </div>
 
@@ -76,7 +76,7 @@ const MyOrdersPage = () => {
                 >
                   {order.orderStatus}
                 </span>
-                <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
+                <span className="rounded-full bg-[#E3EFEA] px-2.5 py-1 text-xs font-semibold text-[#14433C]">
                   {order.paymentStatus}
                 </span>
               </div>
@@ -85,20 +85,20 @@ const MyOrdersPage = () => {
             <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
               <div className="flex flex-wrap items-center gap-3">
                 {order.itemsSnapshot.slice(0, 3).map((item, idx) => (
-                  <div key={idx} className="flex items-center gap-2">
+                  <div key={idx} className="flex items-center gap-2.5">
                     <img
                       src={item.thumbnail}
                       alt={item.title}
-                      className="h-12 w-12 rounded-lg bg-slate-100 object-contain p-1"
+                      className="h-12 w-12 rounded-xl bg-[#D9E8E4]/75 object-contain p-1.5"
                     />
                     <div className="text-xs">
-                      <p className="max-w-40 truncate font-medium text-slate-800">{item.title}</p>
+                      <p className="max-w-40 truncate font-medium text-[#1A2B28]">{item.title}</p>
                       <p className="text-slate-400">Qty: {item.quantity}</p>
                     </div>
                   </div>
                 ))}
                 {order.itemsSnapshot.length > 3 && (
-                  <span className="text-xs font-medium text-slate-500">
+                  <span className="text-xs font-semibold text-[#14433C]">
                     +{order.itemsSnapshot.length - 3} more
                   </span>
                 )}
@@ -106,7 +106,7 @@ const MyOrdersPage = () => {
 
               <Link
                 to={`/orders/${order._id}`}
-                className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                className="inline-flex items-center gap-1 rounded-full border border-[#14433C]/40 px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#14433C] hover:bg-[#14433C] hover:text-white transition"
               >
                 View & Track
                 <ChevronRight className="h-4 w-4" />

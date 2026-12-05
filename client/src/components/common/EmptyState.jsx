@@ -9,16 +9,16 @@ const EmptyState = ({
   actionTo,
   onAction,
 }) => (
-  <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
-    <div className="mb-4 rounded-full bg-slate-100 p-4 text-slate-500">
+  <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#C8DDD7] bg-white px-6 py-14 text-center">
+    <div className="mb-4 rounded-full bg-[#E3EFEA] p-4 text-[#14433C]">
       <Icon className="h-8 w-8" />
     </div>
-    <h3 className="text-lg font-semibold text-slate-800">{title}</h3>
+    <h3 className="font-serif-display text-xl font-semibold text-[#14433C]">{title}</h3>
     <p className="mt-1 max-w-md text-sm text-slate-500">{description}</p>
     {actionLabel && actionTo && (
       <Link
         to={actionTo}
-        className="mt-5 inline-flex items-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 transition"
+        className="mt-5 inline-flex items-center rounded-full bg-[#14433C] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#0E332D] transition"
       >
         {actionLabel}
       </Link>
@@ -27,7 +27,7 @@ const EmptyState = ({
       <button
         type="button"
         onClick={onAction}
-        className="mt-5 inline-flex items-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 transition"
+        className="mt-5 inline-flex items-center rounded-full bg-[#14433C] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#0E332D] transition"
       >
         {actionLabel}
       </button>

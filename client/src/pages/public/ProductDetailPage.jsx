@@ -1,16 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
-  Check,
+  ArrowRight,
   Heart,
   Minus,
   Plus,
-  RotateCcw,
-  Shield,
-  ShoppingCart,
   Star,
   Trash2,
-  Truck,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import {
@@ -76,7 +72,7 @@ const ProductDetailPage = () => {
     return (
       <div className="rounded-2xl border border-rose-200 bg-rose-50 p-8 text-center">
         <p className="font-semibold text-rose-700">{error || 'Product not found'}</p>
-        <Link to="/products" className="mt-4 inline-block text-sm font-medium text-indigo-600 hover:underline">
+        <Link to="/products" className="mt-4 inline-block text-sm font-medium text-[#14433C] hover:underline">
           Back to Catalogue
         </Link>
       </div>
@@ -87,6 +83,13 @@ const ProductDetailPage = () => {
   const originalPrice = getOriginalPrice(product.price, product.discountPercentage);
   const outOfStock = product.stock <= 0;
   const wishlisted = isWishlisted(product._id);
+
+  // Compute star distribution from real reviews
+  const starCounts = [5, 4, 3, 2, 1].map((star) => {
+    const count = reviews.filter((r) => Math.round(r.rating) === star).length;
+    const pct = reviews.length ? Math.round((count / reviews.length) * 100) : 0;
+    return { star, count, pct };
+  });
 
   const handleAddToCart = async () => {
     if (!isAuthenticated) {
@@ -152,42 +155,44 @@ const ProductDetailPage = () => {
   };
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       {/* Breadcrumb */}
       <nav className="flex items-center gap-2 text-xs text-slate-500">
-        <Link to="/" className="hover:text-slate-800">Home</Link>
+        <Link to="/" className="hover:text-[#14433C]">Home</Link>
         <span>/</span>
         {product.categoryId && (
           <>
-            <Link to={`/category/${product.categoryId.slug}`} className="hover:text-slate-800">
+            <Link to={`/category/${product.categoryId.slug}`} className="hover:text-[#14433C]">
               {product.categoryId.name}
             </Link>
             <span>/</span>
           </>
         )}
-        <span className="truncate font-medium text-slate-800">{product.title}</span>
+        <span className="truncate font-semibold text-[#14433C]">{product.title}</span>
       </nav>
 
-      {/* Main Product Section */}
-      <div className="grid grid-cols-1 gap-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-xs lg:grid-cols-2 lg:p-8">
-        {/* Image Gallery */}
+      {/* Main Product View */}
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+        {/* Left Image Gallery */}
         <div className="space-y-4">
-          <div className="aspect-square overflow-hidden rounded-2xl bg-slate-100">
+          <div className="aspect-square overflow-hidden rounded-2xl border border-[#DCE5E2] bg-[#D9E8E4]/75">
             <img
               src={selectedImage || product.thumbnail}
               alt={product.title}
-              className="h-full w-full object-contain p-6"
+              className="h-full w-full object-contain p-8"
             />
           </div>
           {gallery.length > 1 && (
-            <div className="flex flex-wrap gap-3">
-              {gallery.map((imgUrl, idx) => (
+            <div className="grid grid-cols-4 gap-3">
+              {gallery.slice(0, 4).map((imgUrl, idx) => (
                 <button
                   key={`${imgUrl}-${idx}`}
                   type="button"
                   onClick={() => setSelectedImage(imgUrl)}
-                  className={`h-16 w-16 overflow-hidden rounded-xl border-2 bg-slate-50 p-1 transition ${
-                    selectedImage === imgUrl ? 'border-indigo-600' : 'border-slate-200 hover:border-slate-300'
+                  className={`aspect-square overflow-hidden rounded-xl border-2 bg-[#E4EFEA] p-2 transition ${
+                    selectedImage === imgUrl
+                      ? 'border-[#14433C]'
+                      : 'border-transparent hover:border-[#B8D1CA]'
                   }`}
                 >
                   <img src={imgUrl} alt="" className="h-full w-full object-contain" />
@@ -197,32 +202,43 @@ const ProductDetailPage = () => {
           )}
         </div>
 
-        {/* Product Info */}
+        {/* Right Product Details */}
         <div className="flex flex-col">
-          <div className="flex items-center justify-between gap-2">
-            <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
+          <div className="flex items-center gap-3 text-xs">
+            <span className="rounded-full bg-[#D9E8E4] px-3 py-1 font-semibold text-[#14433C]">
               {product.brand || 'Generic'}
             </span>
-            <span className="text-xs text-slate-400">SKU: {product.sku}</span>
+            <span className="text-slate-400">SKU: {product.sku}</span>
           </div>
 
-          <h1 className="mt-3 text-2xl font-bold text-slate-900 sm:text-3xl">{product.title}</h1>
+          <h1 className="font-serif-display mt-3 text-3xl font-semibold text-[#1A2B28] sm:text-4xl">
+            {product.title}
+          </h1>
 
-          <div className="mt-3 flex items-center gap-3">
-            <div className="inline-flex items-center gap-1 rounded-lg bg-amber-50 px-2.5 py-1 text-sm font-semibold text-amber-700">
-              <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
-              {Number(product.rating || 0).toFixed(1)}
+          {/* Rating & Stock */}
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            <div className="flex items-center gap-0.5">
+              {[1, 2, 3, 4, 5].map((s) => (
+                <Star
+                  key={s}
+                  className={`h-4 w-4 ${
+                    s <= Math.round(product.rating || 0)
+                      ? 'fill-amber-400 text-amber-400'
+                      : 'fill-slate-200 text-slate-200'
+                  }`}
+                />
+              ))}
             </div>
-            <span className="text-sm text-slate-500">
-              {reviews.length} customer review{reviews.length === 1 ? '' : 's'}
+            <span className="text-xs font-medium text-slate-500">
+              ({reviews.length} Review{reviews.length === 1 ? '' : 's'})
             </span>
             <span
-              className={`ml-auto rounded-full px-3 py-1 text-xs font-semibold ${
+              className={`rounded-full px-3 py-0.5 text-xs font-semibold ${
                 outOfStock
                   ? 'bg-rose-100 text-rose-700'
                   : product.stock < 10
                   ? 'bg-amber-100 text-amber-800'
-                  : 'bg-emerald-100 text-emerald-800'
+                  : 'bg-[#D9E8E4] text-[#14433C]'
               }`}
             >
               {outOfStock
@@ -233,8 +249,9 @@ const ProductDetailPage = () => {
             </span>
           </div>
 
+          {/* Price */}
           <div className="mt-5 flex items-baseline gap-3">
-            <span className="text-3xl font-extrabold text-slate-900">
+            <span className="text-3xl font-bold text-[#1A2B28]">
               {formatCurrency(product.price)}
             </span>
             {originalPrice && (
@@ -242,8 +259,8 @@ const ProductDetailPage = () => {
                 <span className="text-lg text-slate-400 line-through">
                   {formatCurrency(originalPrice)}
                 </span>
-                <span className="rounded-md bg-rose-100 px-2 py-0.5 text-xs font-bold text-rose-700">
-                  Save {Math.round(product.discountPercentage)}%
+                <span className="rounded-full bg-[#14433C] px-3 py-0.5 text-xs font-bold text-white">
+                  {Math.round(product.discountPercentage)}% OFF
                 </span>
               </>
             )}
@@ -256,9 +273,7 @@ const ProductDetailPage = () => {
             <div className="mt-6 space-y-4">
               {product.variants.map((variant) => (
                 <div key={variant.name}>
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
-                    Select {variant.name}
-                  </p>
+                  <p className="mb-2 text-xs font-semibold text-slate-700">{variant.name}</p>
                   <div className="flex flex-wrap gap-2">
                     {variant.options.map((opt) => {
                       const active = selectedVariant === opt;
@@ -267,13 +282,12 @@ const ProductDetailPage = () => {
                           key={opt}
                           type="button"
                           onClick={() => setSelectedVariant(opt)}
-                          className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
+                          className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition ${
                             active
-                              ? 'border-indigo-600 bg-indigo-50 text-indigo-700'
-                              : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
+                              ? 'border-[#14433C] bg-[#14433C] text-white'
+                              : 'border-[#DCE5E2] bg-white text-[#1A2B28] hover:border-[#14433C]'
                           }`}
                         >
-                          {active && <Check className="h-3.5 w-3.5" />}
                           {opt}
                         </button>
                       );
@@ -284,25 +298,23 @@ const ProductDetailPage = () => {
             </div>
           )}
 
-          {/* Quantity & Actions */}
+          {/* Quantity & Add to Cart */}
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <div className="flex items-center rounded-xl border border-slate-200 bg-slate-50">
+            <div className="flex items-center rounded-full border border-[#DCE5E2] bg-white px-2">
               <button
                 type="button"
                 disabled={quantity <= 1 || outOfStock}
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                className="p-3 text-slate-600 hover:text-slate-900 disabled:opacity-40"
+                className="p-2.5 text-slate-600 hover:text-[#14433C] disabled:opacity-40"
               >
                 <Minus className="h-4 w-4" />
               </button>
-              <span className="min-w-10 text-center text-sm font-semibold text-slate-900">
-                {quantity}
-              </span>
+              <span className="min-w-9 text-center text-sm font-semibold">{quantity}</span>
               <button
                 type="button"
                 disabled={quantity >= product.stock || outOfStock}
                 onClick={() => setQuantity((q) => Math.min(product.stock, q + 1))}
-                className="p-3 text-slate-600 hover:text-slate-900 disabled:opacity-40"
+                className="p-2.5 text-slate-600 hover:text-[#14433C] disabled:opacity-40"
               >
                 <Plus className="h-4 w-4" />
               </button>
@@ -312,19 +324,19 @@ const ProductDetailPage = () => {
               type="button"
               disabled={outOfStock || adding}
               onClick={handleAddToCart}
-              className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
+              className="flex flex-1 items-center justify-center gap-2 rounded-full bg-[#14433C] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-[#0E332D] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
             >
-              <ShoppingCart className="h-4 w-4" />
               {outOfStock ? 'Out of Stock' : adding ? 'Adding...' : 'Add to Cart'}
+              {!outOfStock && !adding && <ArrowRight className="h-4 w-4" />}
             </button>
 
             <button
               type="button"
               onClick={handleWishlist}
-              className={`rounded-xl border p-3 transition ${
+              className={`flex h-11 w-11 items-center justify-center rounded-full border transition ${
                 wishlisted
                   ? 'border-rose-200 bg-rose-50 text-rose-600'
-                  : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                  : 'border-[#DCE5E2] bg-white text-slate-600 hover:border-[#14433C]'
               }`}
               title={wishlisted ? 'Remove from Wishlist' : 'Save to Wishlist'}
             >
@@ -332,142 +344,167 @@ const ProductDetailPage = () => {
             </button>
           </div>
 
-          {/* Policies */}
-          <div className="mt-6 grid grid-cols-1 gap-3 border-t border-slate-200 pt-5 text-xs text-slate-600 sm:grid-cols-3">
-            <div className="flex items-center gap-2">
-              <Truck className="h-4 w-4 shrink-0 text-indigo-600" />
-              <span>{product.shippingInformation || 'Ships in 2-4 days'}</span>
+          {/* Policies Sage Card */}
+          <div className="mt-6 space-y-2 rounded-2xl bg-[#D9E8E4]/75 p-4 text-xs text-[#14433C]">
+            <div className="rounded-xl border border-[#B8D1CA] bg-white/50 px-3.5 py-2 font-medium">
+              <strong>Shipping:</strong> {product.shippingInformation || 'Ships in 2-4 business days'}
             </div>
-            <div className="flex items-center gap-2">
-              <Shield className="h-4 w-4 shrink-0 text-indigo-600" />
-              <span>{product.warrantyInformation || '1 year warranty'}</span>
+            <div className="rounded-xl border border-[#B8D1CA] bg-white/50 px-3.5 py-2 font-medium">
+              <strong>Warranty:</strong> {product.warrantyInformation || '1-Year Warranty Guaranteed'}
             </div>
-            <div className="flex items-center gap-2">
-              <RotateCcw className="h-4 w-4 shrink-0 text-indigo-600" />
-              <span>{product.returnPolicy || '30 days return'}</span>
+            <div className="rounded-xl border border-[#B8D1CA] bg-white/50 px-3.5 py-2 font-medium">
+              <strong>Returns:</strong> {product.returnPolicy || '30-Day Easy Returns'}
             </div>
           </div>
         </div>
       </div>
 
-      {/* Reviews Section */}
-      <section className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-        {/* Review Form */}
-        <div className="h-fit rounded-2xl border border-slate-200 bg-white p-6">
-          <h2 className="text-lg font-semibold text-slate-900">Write a Review</h2>
-          {isAuthenticated ? (
-            <form onSubmit={handleReviewSubmit} className="mt-4 space-y-4">
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold uppercase text-slate-500">
-                  Rating
-                </label>
-                <div className="flex gap-1.5">
-                  {[1, 2, 3, 4, 5].map((star) => (
-                    <button
-                      key={star}
-                      type="button"
-                      onClick={() => setReviewRating(star)}
-                      className="rounded-lg p-1 hover:bg-slate-50"
-                    >
-                      <Star
-                        className={`h-6 w-6 ${
-                          star <= reviewRating
-                            ? 'fill-amber-400 text-amber-400'
-                            : 'text-slate-300'
-                        }`}
-                      />
-                    </button>
+      {/* Customer Reviews Section */}
+      <section className="space-y-6">
+        <div className="flex items-center gap-4">
+          <h2 className="font-serif-display text-xl font-semibold uppercase tracking-wide text-[#1A2B28]">
+            Customer Reviews
+          </h2>
+          <span className="h-px flex-1 bg-[#C8DDD7]" />
+        </div>
+
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+          {/* Rating Summary & Write Review */}
+          <div className="h-fit rounded-2xl border border-[#DCE5E2] bg-white p-6 space-y-5">
+            <div className="flex items-center gap-5">
+              <div className="text-center">
+                <p className="text-4xl font-bold text-[#1A2B28]">
+                  {Number(product.rating || 0).toFixed(1)}
+                </p>
+                <div className="mt-1 flex justify-center gap-0.5">
+                  {[1, 2, 3, 4, 5].map((s) => (
+                    <Star
+                      key={s}
+                      className={`h-3.5 w-3.5 ${
+                        s <= Math.round(product.rating || 0)
+                          ? 'fill-amber-400 text-amber-400'
+                          : 'fill-slate-200 text-slate-200'
+                      }`}
+                    />
                   ))}
                 </div>
               </div>
 
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold uppercase text-slate-500">
-                  Your Review
-                </label>
-                <textarea
-                  rows={4}
-                  value={reviewComment}
-                  onChange={(e) => setReviewComment(e.target.value)}
-                  placeholder="Share your experience with this product..."
-                  className="w-full rounded-xl border border-slate-200 p-3 text-sm outline-none focus:border-indigo-500"
-                />
+              <div className="flex-1 space-y-1.5">
+                {starCounts.map(({ star, pct }) => (
+                  <div key={star} className="flex items-center gap-2 text-xs">
+                    <span className="w-6 text-slate-600">{star}★</span>
+                    <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-100">
+                      <div className="h-full rounded-full bg-[#14433C]" style={{ width: `${pct}%` }} />
+                    </div>
+                  </div>
+                ))}
               </div>
-
-              <button
-                type="submit"
-                disabled={submittingReview}
-                className="w-full rounded-xl bg-indigo-600 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
-              >
-                {submittingReview ? 'Submitting...' : 'Submit Review'}
-              </button>
-            </form>
-          ) : (
-            <div className="mt-4 rounded-xl bg-slate-50 p-4 text-sm text-slate-600">
-              <Link to="/login" className="font-semibold text-indigo-600 hover:underline">
-                Sign in
-              </Link>{' '}
-              to leave a verified review for this product.
             </div>
-          )}
-        </div>
 
-        {/* Review List */}
-        <div className="space-y-4 lg:col-span-2">
-          <h2 className="text-lg font-semibold text-slate-900">
-            Customer Reviews ({reviews.length})
-          </h2>
+            <div className="border-t border-[#E2E8E5] pt-5">
+              <h3 className="text-base font-semibold text-[#1A2B28]">Write a Review</h3>
+              {isAuthenticated ? (
+                <form onSubmit={handleReviewSubmit} className="mt-3 space-y-3">
+                  <div className="flex gap-1">
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <button
+                        key={star}
+                        type="button"
+                        onClick={() => setReviewRating(star)}
+                        className="rounded-lg p-1 hover:bg-[#F7F4EE]"
+                      >
+                        <Star
+                          className={`h-5 w-5 ${
+                            star <= reviewRating
+                              ? 'fill-amber-400 text-amber-400'
+                              : 'text-slate-300'
+                          }`}
+                        />
+                      </button>
+                    ))}
+                  </div>
 
-          {reviews.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
-              No reviews yet. Be the first to review this product!
+                  <textarea
+                    rows={3}
+                    value={reviewComment}
+                    onChange={(e) => setReviewComment(e.target.value)}
+                    placeholder="Share your thoughts on this product..."
+                    className="w-full rounded-xl border border-[#DCE5E2] p-3 text-sm outline-none focus:border-[#14433C]"
+                  />
+
+                  <button
+                    type="submit"
+                    disabled={submittingReview}
+                    className="w-full rounded-full bg-[#14433C] py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#0E332D] disabled:opacity-50"
+                  >
+                    {submittingReview ? 'Submitting...' : 'Submit Review'}
+                  </button>
+                </form>
+              ) : (
+                <p className="mt-2 text-xs text-slate-500">
+                  <Link to="/login" className="font-semibold text-[#14433C] hover:underline">
+                    Sign in
+                  </Link>{' '}
+                  to leave a verified review.
+                </p>
+              )}
             </div>
-          ) : (
-            reviews.map((rev) => {
-              const canDelete = isAdmin || (user && rev.userId?._id === user._id);
-              return (
-                <div
-                  key={rev._id}
-                  className="rounded-2xl border border-slate-200 bg-white p-5"
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <p className="text-sm font-semibold text-slate-900">
-                        {rev.userId?.name || 'Customer'}
-                      </p>
-                      <div className="mt-1 flex items-center gap-2">
+          </div>
+
+          {/* Review Cards */}
+          <div className="space-y-4 lg:col-span-2">
+            {reviews.length === 0 ? (
+              <div className="rounded-2xl border border-dashed border-[#C8DDD7] bg-white p-10 text-center text-sm text-slate-500">
+                No reviews yet. Be the first to review this product!
+              </div>
+            ) : (
+              reviews.map((rev) => {
+                const canDelete = isAdmin || (user && rev.userId?._id === user._id);
+                return (
+                  <div
+                    key={rev._id}
+                    className="rounded-2xl border border-[#DCE5E2] bg-white p-5"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
                         <div className="flex items-center gap-0.5">
                           {[1, 2, 3, 4, 5].map((s) => (
                             <Star
                               key={s}
-                              className={`h-3.5 w-3.5 ${
+                              className={`h-4 w-4 ${
                                 s <= rev.rating
                                   ? 'fill-amber-400 text-amber-400'
-                                  : 'text-slate-200'
+                                  : 'fill-slate-200 text-slate-200'
                               }`}
                             />
                           ))}
                         </div>
-                        <span className="text-xs text-slate-400">{formatDate(rev.createdAt)}</span>
+                        <p className="mt-1.5 text-xs font-semibold text-[#1A2B28]">
+                          {rev.userId?.name || 'Customer'}{' '}
+                          <span className="font-normal text-slate-400">
+                            | {formatDate(rev.createdAt)}
+                          </span>
+                        </p>
                       </div>
-                    </div>
 
-                    {canDelete && (
-                      <button
-                        type="button"
-                        onClick={() => setReviewToDelete(rev._id)}
-                        className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
-                        title="Delete review"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </button>
-                    )}
+                      {canDelete && (
+                        <button
+                          type="button"
+                          onClick={() => setReviewToDelete(rev._id)}
+                          className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+                          title="Delete review"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      )}
+                    </div>
+                    <p className="mt-2.5 text-sm text-slate-600">{rev.comment}</p>
                   </div>
-                  <p className="mt-3 text-sm text-slate-600">{rev.comment}</p>
-                </div>
-              );
-            })
-          )}
+                );
+              })
+            )}
+          </div>
         </div>
       </section>
 

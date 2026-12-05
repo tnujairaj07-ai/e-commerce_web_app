@@ -175,16 +175,19 @@ const AdminProductFormPage = () => {
 
   if (loading) return <Loader text="Loading product form..." />;
 
+  const inputClass =
+    'w-full rounded-xl border border-[#DCE5E2] bg-white px-3.5 py-2 text-sm outline-none focus:border-[#14433C]';
+
   return (
     <div className="space-y-6">
       <div>
         <Link
           to="/admin/products"
-          className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:underline"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-[#14433C] hover:underline"
         >
           <ArrowLeft className="h-3.5 w-3.5" /> Back to Products
         </Link>
-        <h1 className="mt-1 text-2xl font-bold text-slate-900">
+        <h1 className="font-serif-display mt-1 text-3xl font-semibold text-[#1A2B28]">
           {isEdit ? 'Edit Product' : 'Add New Product'}
         </h1>
       </div>
@@ -195,7 +198,7 @@ const AdminProductFormPage = () => {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6">
+      <form onSubmit={handleSubmit} className="space-y-6 rounded-2xl border border-[#DCE5E2] bg-white p-6">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <div className="md:col-span-2">
             <label className="mb-1 block text-xs font-semibold text-slate-600">Product Title *</label>
@@ -204,7 +207,7 @@ const AdminProductFormPage = () => {
               value={form.title}
               onChange={handleChange}
               placeholder="e.g., Wireless Noise Cancelling Headphones"
-              className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-indigo-500"
+              className={inputClass}
             />
           </div>
 
@@ -215,18 +218,13 @@ const AdminProductFormPage = () => {
               name="description"
               value={form.description}
               onChange={handleChange}
-              className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-indigo-500"
+              className={inputClass}
             />
           </div>
 
           <div>
             <label className="mb-1 block text-xs font-semibold text-slate-600">Category *</label>
-            <select
-              name="categoryId"
-              value={form.categoryId}
-              onChange={handleChange}
-              className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-500"
-            >
+            <select name="categoryId" value={form.categoryId} onChange={handleChange} className={inputClass}>
               {categories.map((cat) => (
                 <option key={cat._id} value={cat._id}>
                   {cat.name}
@@ -237,73 +235,32 @@ const AdminProductFormPage = () => {
 
           <div>
             <label className="mb-1 block text-xs font-semibold text-slate-600">Brand</label>
-            <input
-              name="brand"
-              value={form.brand}
-              onChange={handleChange}
-              placeholder="e.g., Sony"
-              className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-indigo-500"
-            />
+            <input name="brand" value={form.brand} onChange={handleChange} placeholder="e.g., Sony" className={inputClass} />
           </div>
 
           <div>
             <label className="mb-1 block text-xs font-semibold text-slate-600">Price ($) *</label>
-            <input
-              type="number"
-              step="0.01"
-              min="0"
-              name="price"
-              value={form.price}
-              onChange={handleChange}
-              className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-indigo-500"
-            />
+            <input type="number" step="0.01" min="0" name="price" value={form.price} onChange={handleChange} className={inputClass} />
           </div>
 
           <div>
             <label className="mb-1 block text-xs font-semibold text-slate-600">Discount (%)</label>
-            <input
-              type="number"
-              step="0.1"
-              min="0"
-              max="99"
-              name="discountPercentage"
-              value={form.discountPercentage}
-              onChange={handleChange}
-              className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-indigo-500"
-            />
+            <input type="number" step="0.1" min="0" max="99" name="discountPercentage" value={form.discountPercentage} onChange={handleChange} className={inputClass} />
           </div>
 
           <div>
             <label className="mb-1 block text-xs font-semibold text-slate-600">Stock Quantity *</label>
-            <input
-              type="number"
-              min="0"
-              name="stock"
-              value={form.stock}
-              onChange={handleChange}
-              className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-indigo-500"
-            />
+            <input type="number" min="0" name="stock" value={form.stock} onChange={handleChange} className={inputClass} />
           </div>
 
           <div>
             <label className="mb-1 block text-xs font-semibold text-slate-600">SKU (optional)</label>
-            <input
-              name="sku"
-              value={form.sku}
-              onChange={handleChange}
-              placeholder="Auto-generated if left blank"
-              className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-indigo-500"
-            />
+            <input name="sku" value={form.sku} onChange={handleChange} placeholder="Auto-generated if blank" className={inputClass} />
           </div>
 
           <div>
             <label className="mb-1 block text-xs font-semibold text-slate-600">Status</label>
-            <select
-              name="status"
-              value={form.status}
-              onChange={handleChange}
-              className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-500"
-            >
+            <select name="status" value={form.status} onChange={handleChange} className={inputClass}>
               <option value="active">Active (Visible in Store)</option>
               <option value="inactive">Inactive (Hidden)</option>
             </select>
@@ -311,30 +268,18 @@ const AdminProductFormPage = () => {
 
           <div>
             <label className="mb-1 block text-xs font-semibold text-slate-600">Tags (comma separated)</label>
-            <input
-              name="tagsText"
-              value={form.tagsText}
-              onChange={handleChange}
-              placeholder="audio, wireless, headphones"
-              className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-indigo-500"
-            />
+            <input name="tagsText" value={form.tagsText} onChange={handleChange} placeholder="audio, wireless" className={inputClass} />
           </div>
 
           <div className="md:col-span-2">
             <label className="mb-1 block text-xs font-semibold text-slate-600">Thumbnail Image URL *</label>
             <div className="flex items-center gap-3">
-              <input
-                name="thumbnail"
-                value={form.thumbnail}
-                onChange={handleChange}
-                placeholder="https://..."
-                className="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-indigo-500"
-              />
+              <input name="thumbnail" value={form.thumbnail} onChange={handleChange} placeholder="https://..." className={inputClass} />
               {form.thumbnail && (
                 <img
                   src={form.thumbnail}
                   alt="Preview"
-                  className="h-12 w-12 rounded-xl border border-slate-200 bg-slate-50 object-contain p-1"
+                  className="h-12 w-12 rounded-xl border border-[#DCE5E2] bg-[#D9E8E4]/75 object-contain p-1"
                 />
               )}
             </div>
@@ -344,28 +289,21 @@ const AdminProductFormPage = () => {
             <label className="mb-1 block text-xs font-semibold text-slate-600">
               Gallery Image URLs (one per line or comma separated)
             </label>
-            <textarea
-              rows={2}
-              name="imagesText"
-              value={form.imagesText}
-              onChange={handleChange}
-              placeholder="https://..."
-              className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-indigo-500"
-            />
+            <textarea rows={2} name="imagesText" value={form.imagesText} onChange={handleChange} placeholder="https://..." className={inputClass} />
           </div>
         </div>
 
         {/* Variants Builder */}
-        <div className="border-t border-slate-100 pt-5">
+        <div className="border-t border-[#E8EEEC] pt-5">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-sm font-semibold text-slate-900">Product Variants (Optional)</h2>
+              <h2 className="text-sm font-semibold text-[#1A2B28]">Product Variants (Optional)</h2>
               <p className="text-xs text-slate-500">e.g. Size: S, M, L or Color: Black, Silver</p>
             </div>
             <button
               type="button"
               onClick={addVariantRow}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              className="inline-flex items-center gap-1 rounded-full border border-[#14433C]/40 px-3.5 py-1.5 text-xs font-semibold text-[#14433C] hover:bg-[#E3EFEA]"
             >
               <Plus className="h-3.5 w-3.5" /> Add Variant
             </button>
@@ -379,18 +317,18 @@ const AdminProductFormPage = () => {
                     placeholder="Name (e.g. Size)"
                     value={row.name}
                     onChange={(e) => updateVariantRow(idx, 'name', e.target.value)}
-                    className="w-40 rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-indigo-500"
+                    className="w-40 rounded-xl border border-[#DCE5E2] px-3 py-2 text-sm outline-none focus:border-[#14433C]"
                   />
                   <input
                     placeholder="Options comma-separated (e.g. S, M, L)"
                     value={row.optionsText}
                     onChange={(e) => updateVariantRow(idx, 'optionsText', e.target.value)}
-                    className="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-indigo-500"
+                    className="flex-1 rounded-xl border border-[#DCE5E2] px-3 py-2 text-sm outline-none focus:border-[#14433C]"
                   />
                   <button
                     type="button"
                     onClick={() => removeVariantRow(idx)}
-                    className="rounded-lg p-2 text-rose-500 hover:bg-rose-50"
+                    className="rounded-lg p-2 text-rose-600 hover:bg-rose-50"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -400,17 +338,17 @@ const AdminProductFormPage = () => {
           )}
         </div>
 
-        <div className="flex justify-end gap-3 border-t border-slate-100 pt-5">
+        <div className="flex justify-end gap-3 border-t border-[#E8EEEC] pt-5">
           <Link
             to="/admin/products"
-            className="rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            className="rounded-full border border-[#DCE5E2] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-700 hover:bg-slate-50"
           >
             Cancel
           </Link>
           <button
             type="submit"
             disabled={saving}
-            className="rounded-xl bg-indigo-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
+            className="rounded-full bg-[#14433C] px-7 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#0E332D] disabled:opacity-50"
           >
             {saving ? 'Saving...' : isEdit ? 'Update Product' : 'Create Product'}
           </button>

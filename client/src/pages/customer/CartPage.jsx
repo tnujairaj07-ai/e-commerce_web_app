@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, Minus, Plus, ShoppingCart, Trash2 } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useCart } from '../../context/CartContext';
 import { formatCurrency } from '../../utils/format';
@@ -57,7 +57,7 @@ const CartPage = () => {
   if (!items || items.length === 0) {
     return (
       <EmptyState
-        icon={ShoppingCart}
+        icon={ShoppingBag}
         title="Your shopping cart is empty"
         description="Browse our catalogue and add products to your cart."
         actionLabel="Start Shopping"
@@ -69,17 +69,14 @@ const CartPage = () => {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900">Shopping Cart</h1>
-          <p className="text-sm text-slate-500">
-            {totals.itemCount} item{totals.itemCount === 1 ? '' : 's'} saved to your account
-          </p>
-        </div>
+        <h1 className="font-serif-display text-3xl font-semibold text-[#1A2B28]">
+          Shopping Cart ({totals.itemCount} Item{totals.itemCount === 1 ? '' : 's'})
+        </h1>
 
         <button
           type="button"
           onClick={() => setConfirmClearOpen(true)}
-          className="text-sm font-medium text-rose-600 hover:underline"
+          className="rounded-full border border-[#14433C]/40 bg-white px-4 py-1.5 text-xs font-semibold text-[#14433C] hover:bg-[#E3EFEA] transition"
         >
           Clear Cart
         </button>
@@ -96,11 +93,11 @@ const CartPage = () => {
             return (
               <div
                 key={item._id}
-                className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center"
+                className="flex flex-col gap-4 rounded-2xl border border-[#DCE5E2] bg-white p-4 shadow-xs sm:flex-row sm:items-center"
               >
                 <Link
                   to={`/products/${product._id}`}
-                  className="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-slate-100 p-2"
+                  className="h-28 w-28 shrink-0 overflow-hidden rounded-xl bg-[#D9E8E4]/75 p-2.5"
                 >
                   <img
                     src={product.thumbnail}
@@ -109,63 +106,74 @@ const CartPage = () => {
                   />
                 </Link>
 
-                <div className="min-w-0 flex-1">
+                <div className="min-w-0 flex-1 space-y-1.5">
                   <Link
                     to={`/products/${product._id}`}
-                    className="font-semibold text-slate-900 hover:text-indigo-600"
+                    className="text-base font-semibold text-[#1A2B28] hover:text-[#14433C]"
                   >
                     {product.title}
                   </Link>
-                  <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                    <span>{product.brand}</span>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                    {product.brand || 'SHOPSPHERE'}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2 pt-0.5">
                     {item.selectedVariant && (
-                      <span className="rounded-md bg-slate-100 px-2 py-0.5 font-medium text-slate-700">
-                        Variant: {item.selectedVariant}
+                      <span className="rounded-full bg-[#E3EFEA] px-2.5 py-0.5 text-[11px] font-medium text-[#14433C]">
+                        {item.selectedVariant}
                       </span>
                     )}
-                    <span className={maxStock < item.quantity ? 'font-semibold text-rose-600' : ''}>
-                      {maxStock > 0 ? `${maxStock} in stock` : 'Out of stock'}
+                    <span
+                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                        maxStock >= item.quantity
+                          ? 'bg-[#D9E8E4] text-[#14433C]'
+                          : 'bg-rose-100 text-rose-700'
+                      }`}
+                    >
+                      <CheckCircle2 className="h-3 w-3" />
+                      {maxStock > 0 ? `In Stock (${maxStock})` : 'Out of Stock'}
                     </span>
                   </div>
-                  <p className="mt-2 text-sm font-bold text-slate-900">
-                    {formatCurrency(product.price)} <span className="text-xs font-normal text-slate-400">each</span>
-                  </p>
-                </div>
 
-                <div className="flex items-center justify-between gap-4 sm:justify-end">
-                  <div className="flex items-center rounded-xl border border-slate-200 bg-slate-50">
+                  {/* Stepper & Price */}
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+                    <div className="flex items-center gap-4">
+                      <div className="flex items-center rounded-full border border-[#DCE5E2] bg-white px-1.5">
+                        <button
+                          type="button"
+                          disabled={isBusy || item.quantity <= 1}
+                          onClick={() => handleQtyChange(item._id, item.quantity - 1)}
+                          className="p-1.5 text-slate-600 hover:text-[#14433C] disabled:opacity-40"
+                        >
+                          <Minus className="h-3.5 w-3.5" />
+                        </button>
+                        <span className="min-w-7 text-center text-xs font-semibold">
+                          {item.quantity}
+                        </span>
+                        <button
+                          type="button"
+                          disabled={isBusy || item.quantity >= maxStock}
+                          onClick={() => handleQtyChange(item._id, item.quantity + 1)}
+                          className="p-1.5 text-slate-600 hover:text-[#14433C] disabled:opacity-40"
+                        >
+                          <Plus className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+
+                      <span className="text-base font-bold text-[#1A2B28]">
+                        {formatCurrency(product.price * item.quantity)}
+                      </span>
+                    </div>
+
                     <button
                       type="button"
-                      disabled={isBusy || item.quantity <= 1}
-                      onClick={() => handleQtyChange(item._id, item.quantity - 1)}
-                      className="p-2 text-slate-600 hover:text-slate-900 disabled:opacity-40"
+                      disabled={isBusy}
+                      onClick={() => setConfirmRemoveId(item._id)}
+                      className="rounded-lg p-2 text-slate-400 hover:bg-rose-50 hover:text-rose-600 transition"
+                      title="Remove item"
                     >
-                      <Minus className="h-4 w-4" />
-                    </button>
-                    <span className="min-w-8 text-center text-sm font-semibold">{item.quantity}</span>
-                    <button
-                      type="button"
-                      disabled={isBusy || item.quantity >= maxStock}
-                      onClick={() => handleQtyChange(item._id, item.quantity + 1)}
-                      className="p-2 text-slate-600 hover:text-slate-900 disabled:opacity-40"
-                    >
-                      <Plus className="h-4 w-4" />
+                      <Trash2 className="h-4 w-4" />
                     </button>
                   </div>
-
-                  <p className="min-w-20 text-right font-bold text-slate-900">
-                    {formatCurrency(product.price * item.quantity)}
-                  </p>
-
-                  <button
-                    type="button"
-                    disabled={isBusy}
-                    onClick={() => setConfirmRemoveId(item._id)}
-                    className="rounded-lg p-2 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
-                    title="Remove item"
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </button>
                 </div>
               </div>
             );
@@ -180,7 +188,7 @@ const CartPage = () => {
               <button
                 type="button"
                 onClick={() => navigate('/checkout')}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 py-3 text-sm font-semibold text-white hover:bg-indigo-700 transition"
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-[#14433C] py-3 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-[#0E332D]"
               >
                 Proceed to Checkout
                 <ArrowRight className="h-4 w-4" />

@@ -68,12 +68,14 @@ const OrderDetailPage = () => {
         <div>
           <Link
             to="/orders"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[#14433C] hover:underline"
           >
             <ArrowLeft className="h-3.5 w-3.5" /> Back to My Orders
           </Link>
           <div className="mt-1 flex flex-wrap items-center gap-3">
-            <h1 className="text-2xl font-bold text-slate-900">{order.orderNumber}</h1>
+            <h1 className="font-serif-display text-3xl font-semibold text-[#1A2B28]">
+              {order.orderNumber}
+            </h1>
             <span
               className={`rounded-full border px-3 py-0.5 text-xs font-semibold ${
                 ORDER_STATUS_STYLES[order.orderStatus] || ''
@@ -89,7 +91,7 @@ const OrderDetailPage = () => {
           {needsPayment && (
             <Link
               to={`/payment/${order._id}`}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#14433C] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#0E332D]"
             >
               <CreditCard className="h-4 w-4" />
               Complete Payment
@@ -99,7 +101,7 @@ const OrderDetailPage = () => {
             <button
               type="button"
               onClick={() => setConfirmCancelOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100"
+              className="inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-rose-700 hover:bg-rose-100"
             >
               <XCircle className="h-4 w-4" />
               Cancel Order
@@ -114,21 +116,21 @@ const OrderDetailPage = () => {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* Items */}
         <div className="space-y-6 lg:col-span-2">
-          <div className="rounded-2xl border border-slate-200 bg-white p-6">
-            <h2 className="text-base font-semibold text-slate-900">Order Items</h2>
-            <div className="mt-4 divide-y divide-slate-100">
+          <div className="rounded-2xl border border-[#DCE5E2] bg-white p-6">
+            <h2 className="font-serif-display text-lg font-semibold text-[#1A2B28]">Order Items</h2>
+            <div className="mt-4 divide-y divide-[#E8EEEC]">
               {order.itemsSnapshot.map((item, idx) => (
                 <div key={idx} className="flex items-center justify-between gap-4 py-3">
                   <div className="flex items-center gap-3">
                     <img
                       src={item.thumbnail}
                       alt={item.title}
-                      className="h-14 w-14 rounded-xl bg-slate-100 object-contain p-1"
+                      className="h-14 w-14 rounded-xl bg-[#D9E8E4]/75 object-contain p-1.5"
                     />
                     <div>
                       <Link
                         to={`/products/${item.productId}`}
-                        className="text-sm font-semibold text-slate-900 hover:text-indigo-600"
+                        className="text-sm font-semibold text-[#1A2B28] hover:text-[#14433C]"
                       >
                         {item.title}
                       </Link>
@@ -138,7 +140,7 @@ const OrderDetailPage = () => {
                       </p>
                     </div>
                   </div>
-                  <span className="text-sm font-bold text-slate-900">
+                  <span className="text-sm font-bold text-[#1A2B28]">
                     {formatCurrency(item.price * item.quantity)}
                   </span>
                 </div>
@@ -148,14 +150,16 @@ const OrderDetailPage = () => {
 
           {/* Status Timeline */}
           {order.statusHistory?.length > 0 && (
-            <div className="rounded-2xl border border-slate-200 bg-white p-6">
-              <h2 className="text-base font-semibold text-slate-900">Tracking Timeline</h2>
+            <div className="rounded-2xl border border-[#DCE5E2] bg-white p-6">
+              <h2 className="font-serif-display text-lg font-semibold text-[#1A2B28]">
+                Tracking Timeline
+              </h2>
               <div className="mt-4 space-y-3">
                 {[...order.statusHistory].reverse().map((entry, idx) => (
                   <div key={idx} className="flex items-start gap-3 text-sm">
-                    <div className="mt-1.5 h-2.5 w-2.5 rounded-full bg-indigo-600" />
+                    <div className="mt-1.5 h-2.5 w-2.5 rounded-full bg-[#14433C]" />
                     <div>
-                      <p className="font-semibold text-slate-900">
+                      <p className="font-semibold text-[#1A2B28]">
                         {entry.status}{' '}
                         <span className="ml-2 text-xs font-normal text-slate-400">
                           {formatDate(entry.updatedAt)}
@@ -172,13 +176,13 @@ const OrderDetailPage = () => {
 
         {/* Address & Totals */}
         <div className="space-y-6">
-          <div className="rounded-2xl border border-slate-200 bg-white p-6">
-            <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
-              <MapPin className="h-4 w-4 text-indigo-600" />
+          <div className="rounded-2xl border border-[#DCE5E2] bg-white p-6">
+            <h2 className="flex items-center gap-2 font-serif-display text-lg font-semibold text-[#1A2B28]">
+              <MapPin className="h-4 w-4 text-[#14433C]" />
               Delivery Address
             </h2>
             <div className="mt-3 space-y-1 text-sm text-slate-600">
-              <p className="font-semibold text-slate-900">{order.addressSnapshot?.fullName}</p>
+              <p className="font-semibold text-[#1A2B28]">{order.addressSnapshot?.fullName}</p>
               <p>{order.addressSnapshot?.street}</p>
               <p>
                 {order.addressSnapshot?.city}, {order.addressSnapshot?.state} -{' '}
@@ -189,36 +193,38 @@ const OrderDetailPage = () => {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-6">
-            <h2 className="text-base font-semibold text-slate-900">Payment Summary</h2>
-            <div className="mt-3 space-y-2 text-sm text-slate-600">
+          <div className="rounded-2xl border border-[#C8DDD7] bg-[#E3EFEA] p-6">
+            <h2 className="font-serif-display text-lg font-semibold text-[#14433C]">
+              Payment Summary
+            </h2>
+            <div className="mt-3 space-y-2 text-sm text-[#1A2B28]">
               <div className="flex justify-between">
-                <span>Method</span>
-                <span className="font-medium text-slate-900">{order.paymentMethod}</span>
+                <span className="text-slate-600">Method</span>
+                <span className="font-medium">{order.paymentMethod}</span>
               </div>
               <div className="flex justify-between">
-                <span>Status</span>
-                <span className="font-semibold text-slate-900">{order.paymentStatus}</span>
+                <span className="text-slate-600">Status</span>
+                <span className="font-semibold text-[#14433C]">{order.paymentStatus}</span>
               </div>
               {order.transactionId && (
                 <div className="flex justify-between text-xs">
-                  <span>Reference</span>
-                  <span className="font-mono text-slate-700">{order.transactionId}</span>
+                  <span className="text-slate-600">Reference</span>
+                  <span className="font-mono text-[#14433C]">{order.transactionId}</span>
                 </div>
               )}
-              <div className="border-t border-slate-100 pt-2 flex justify-between">
-                <span>Subtotal</span>
+              <div className="border-t border-[#C8DDD7] pt-2 flex justify-between">
+                <span className="text-slate-600">Subtotal</span>
                 <span>{formatCurrency(order.totals?.subtotal)}</span>
               </div>
               <div className="flex justify-between">
-                <span>Shipping</span>
+                <span className="text-slate-600">Shipping</span>
                 <span>{formatCurrency(order.totals?.shipping)}</span>
               </div>
               <div className="flex justify-between">
-                <span>Tax</span>
+                <span className="text-slate-600">Tax</span>
                 <span>{formatCurrency(order.totals?.tax)}</span>
               </div>
-              <div className="border-t border-slate-200 pt-2 flex justify-between text-base font-bold text-slate-900">
+              <div className="border-t border-[#C8DDD7] pt-2 flex justify-between text-base font-bold text-[#14433C]">
                 <span>Total</span>
                 <span>{formatCurrency(order.totals?.grandTotal)}</span>
               </div>

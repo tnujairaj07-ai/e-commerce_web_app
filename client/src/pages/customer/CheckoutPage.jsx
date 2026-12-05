@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { CreditCard, MapPin, Plus, ShieldCheck, Smartphone, Truck } from 'lucide-react';
+import { CreditCard, Plus, Smartphone, Truck } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useCart } from '../../context/CartContext';
 import { createAddress, fetchAddresses } from '../../services/addressService';
 import { createOrder, processMockPayment } from '../../services/orderService';
-import { formatCurrency } from '../../utils/format';
 import Loader from '../../components/common/Loader';
 import OrderSummaryBox from '../../components/cart/OrderSummaryBox';
 import AddressForm from '../../components/customer/AddressForm';
@@ -25,7 +24,7 @@ const PAYMENT_OPTIONS = [
   },
   {
     id: 'COD',
-    title: 'Cash on Delivery',
+    title: 'Cash on Delivery (COD)',
     desc: 'Pay when your order arrives',
     icon: Truck,
   },
@@ -100,12 +99,12 @@ const CheckoutPage = () => {
 
   if (!items || items.length === 0) {
     return (
-      <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center">
-        <h2 className="text-xl font-bold text-slate-900">Your cart is empty</h2>
+      <div className="rounded-2xl border border-[#DCE5E2] bg-white p-10 text-center">
+        <h2 className="font-serif-display text-2xl font-semibold text-[#14433C]">Your cart is empty</h2>
         <p className="mt-1 text-sm text-slate-500">Add items to your cart before checking out.</p>
         <Link
           to="/products"
-          className="mt-5 inline-block rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
+          className="mt-5 inline-block rounded-full bg-[#14433C] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#0E332D]"
         >
           Browse Catalogue
         </Link>
@@ -116,55 +115,50 @@ const CheckoutPage = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Checkout</h1>
-        <p className="text-sm text-slate-500">Select your delivery address and payment method</p>
+        <nav className="flex items-center gap-2 text-xs text-slate-500">
+          <Link to="/cart" className="hover:text-[#14433C]">Cart</Link>
+          <span>&gt;</span>
+          <span className="font-semibold text-[#14433C]">Checkout</span>
+        </nav>
+        <h1 className="font-serif-display mt-2 text-3xl font-semibold text-[#1A2B28]">Checkout</h1>
       </div>
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-        <div className="space-y-6 lg:col-span-2">
-          {/* Delivery Address */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-6">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="flex items-center gap-2 text-lg font-semibold text-slate-900">
-                <MapPin className="h-5 w-5 text-indigo-600" />
-                Delivery Address
-              </h2>
-              <button
-                type="button"
-                onClick={() => setShowNewAddressForm((prev) => !prev)}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:underline"
-              >
-                <Plus className="h-4 w-4" />
-                {showNewAddressForm ? 'Hide Form' : 'Add New Address'}
-              </button>
-            </div>
+        <div className="space-y-8 lg:col-span-2">
+          {/* 1. Delivery Address */}
+          <section className="space-y-4">
+            <h2 className="font-serif-display text-xl font-semibold text-[#1A2B28]">
+              1. Delivery Address
+            </h2>
 
             {addresses.length > 0 && (
-              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {addresses.map((addr) => {
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {addresses.map((addr, idx) => {
                   const selected = selectedAddressId === addr._id;
                   return (
                     <label
                       key={addr._id}
-                      className={`cursor-pointer rounded-xl border p-4 transition ${
+                      className={`cursor-pointer rounded-2xl border-2 bg-white p-4 transition ${
                         selected
-                          ? 'border-indigo-600 bg-indigo-50/50 ring-2 ring-indigo-100'
-                          : 'border-slate-200 hover:border-slate-300'
+                          ? 'border-[#14433C] shadow-xs'
+                          : 'border-[#DCE5E2] hover:border-[#B8D1CA]'
                       }`}
                     >
-                      <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
                           <input
                             type="radio"
                             name="address"
                             checked={selected}
                             onChange={() => setSelectedAddressId(addr._id)}
-                            className="text-indigo-600"
+                            className="accent-[#14433C]"
                           />
-                          <span className="text-sm font-semibold text-slate-900">{addr.fullName}</span>
+                          <span className="text-sm font-bold text-[#1A2B28]">
+                            {addr.fullName || `Address ${idx + 1}`}
+                          </span>
                         </div>
                         {addr.isDefault && (
-                          <span className="rounded-full bg-indigo-100 px-2 py-0.5 text-[10px] font-semibold text-indigo-700">
+                          <span className="rounded-full bg-[#14433C] px-2.5 py-0.5 text-[10px] font-semibold text-white">
                             Default
                           </span>
                         )}
@@ -179,78 +173,60 @@ const CheckoutPage = () => {
               </div>
             )}
 
+            <button
+              type="button"
+              onClick={() => setShowNewAddressForm((prev) => !prev)}
+              className="flex w-full items-center justify-center gap-1.5 rounded-full border border-[#DCE5E2] bg-white py-2.5 text-xs font-semibold text-[#1A2B28] hover:border-[#14433C] hover:bg-[#E3EFEA]/40 transition"
+            >
+              <Plus className="h-4 w-4" />
+              {showNewAddressForm ? 'Hide New Address Form' : 'Add New Address'}
+            </button>
+
             {showNewAddressForm && (
-              <div className="mt-4">
-                <AddressForm
-                  onSubmit={handleAddAddress}
-                  onCancel={addresses.length > 0 ? () => setShowNewAddressForm(false) : null}
-                  submitLabel="Save & Use Address"
-                />
-              </div>
+              <AddressForm
+                onSubmit={handleAddAddress}
+                onCancel={addresses.length > 0 ? () => setShowNewAddressForm(false) : null}
+                submitLabel="Save & Use Address"
+              />
             )}
           </section>
 
-          {/* Payment Method */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-6">
-            <h2 className="flex items-center gap-2 text-lg font-semibold text-slate-900">
-              <ShieldCheck className="h-5 w-5 text-indigo-600" />
-              Payment Method
+          {/* 2. Payment Method */}
+          <section className="space-y-4">
+            <h2 className="font-serif-display text-xl font-semibold text-[#1A2B28]">
+              2. Payment Method
             </h2>
-            <div className="mt-4 space-y-3">
+            <div className="space-y-3">
               {PAYMENT_OPTIONS.map(({ id, title, desc, icon: Icon }) => {
                 const active = paymentMethod === id;
                 return (
                   <label
                     key={id}
-                    className={`flex cursor-pointer items-center gap-3 rounded-xl border p-4 transition ${
+                    className={`flex cursor-pointer items-center justify-between gap-3 rounded-2xl border-2 bg-white p-4 transition ${
                       active
-                        ? 'border-indigo-600 bg-indigo-50/50 ring-2 ring-indigo-100'
-                        : 'border-slate-200 hover:border-slate-300'
+                        ? 'border-[#14433C] shadow-xs'
+                        : 'border-[#DCE5E2] hover:border-[#B8D1CA]'
                     }`}
                   >
+                    <div className="flex items-center gap-3">
+                      <div className="rounded-xl bg-[#E3EFEA] p-2.5 text-[#14433C]">
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <div>
+                        <p className="text-sm font-semibold text-[#1A2B28]">{title}</p>
+                        <p className="text-xs text-slate-500">{desc}</p>
+                      </div>
+                    </div>
                     <input
                       type="radio"
                       name="paymentMethod"
                       checked={active}
                       onChange={() => setPaymentMethod(id)}
-                      className="text-indigo-600"
+                      className="h-4 w-4 accent-[#14433C]"
                     />
-                    <Icon className="h-5 w-5 text-indigo-600" />
-                    <div>
-                      <p className="text-sm font-semibold text-slate-900">{title}</p>
-                      <p className="text-xs text-slate-500">{desc}</p>
-                    </div>
                   </label>
                 );
               })}
-            </div>
-          </section>
-
-          {/* Items Preview */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-6">
-            <h2 className="text-base font-semibold text-slate-900">Items in Order ({items.length})</h2>
-            <div className="mt-4 divide-y divide-slate-100">
-              {items.map((item) => (
-                <div key={item._id} className="flex items-center justify-between gap-3 py-3 text-sm">
-                  <div className="flex items-center gap-3">
-                    <img
-                      src={item.productId.thumbnail}
-                      alt={item.productId.title}
-                      className="h-12 w-12 rounded-lg bg-slate-100 object-contain p-1"
-                    />
-                    <div>
-                      <p className="font-medium text-slate-900">{item.productId.title}</p>
-                      <p className="text-xs text-slate-500">
-                        Qty: {item.quantity}
-                        {item.selectedVariant ? ` · ${item.selectedVariant}` : ''}
-                      </p>
-                    </div>
-                  </div>
-                  <span className="font-semibold text-slate-900">
-                    {formatCurrency(item.productId.price * item.quantity)}
-                  </span>
-                </div>
-              ))}
             </div>
           </section>
         </div>
@@ -259,18 +235,19 @@ const CheckoutPage = () => {
         <div>
           <OrderSummaryBox
             totals={totals}
+            items={items}
             actionSlot={
               <button
                 type="button"
                 disabled={placingOrder || !selectedAddressId}
                 onClick={handlePlaceOrder}
-                className="w-full rounded-xl bg-indigo-600 py-3 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
+                className="w-full rounded-full bg-[#14433C] py-3 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-[#0E332D] disabled:opacity-50"
               >
                 {placingOrder
                   ? 'Validating Stock & Creating Order...'
                   : paymentMethod === 'COD'
                   ? 'Place COD Order'
-                  : 'Place Order & Proceed to Payment'}
+                  : 'Place Order'}
               </button>
             }
           />
